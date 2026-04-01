@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatma 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #d4607a;
+    --blush: #fad4e0;
+    --cream: #fff8fb;
+    --gold: #e0a0b8;
+    --deep: #2a1220;
+    --petal: #f5b8d0;
+    --soft: #f0c8dc;
+    --lilac: #e88aaa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--deep);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 16px; height: 16px;
+    background: var(--rose);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, background 0.3s;
+    mix-blend-mode: multiply;
+  }
+
+  /* Floating petals */
+  .petal-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -60px;
+    width: 18px; height: 22px;
+    border-radius: 50% 0 50% 0;
+    opacity: 0.7;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity: 0.7; }
+    50%  { transform: translateY(50vh) rotate(180deg) translateX(40px); opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); opacity: 0; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 20px;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, #ffe0ec 0%, var(--cream) 70%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(212, 96, 122, 0.09) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(232, 138, 170, 0.08) 0%, transparent 50%);
+    z-index: -1;
+  }
+
+  .crown {
+    font-size: clamp(3rem, 8vw, 6rem);
+    animation: float 4s ease-in-out infinite;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 8px 20px rgba(212,96,122,0.3));
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%       { transform: translateY(-18px) rotate(3deg); }
+  }
+
+  .subtitle-small {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--rose);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-weight: 300;
+    margin-bottom: 16px;
+    animation: fadeUp 1s ease both 0.3s;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 9vw, 7.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--deep);
+    animation: fadeUp 1s ease both 0.5s;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+    position: relative;
+  }
+
+  .hero-title em::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--lilac), transparent);
+    animation: shimmer 2.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { opacity: 0.4; transform: scaleX(0.7); }
+    50%       { opacity: 1; transform: scaleX(1); }
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 28px auto;
+    width: fit-content;
+    animation: fadeUp 1s ease both 0.7s;
+  }
+  .divider-line {
+    width: 80px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--lilac));
+  }
+  .divider-line.right { background: linear-gradient(90deg, var(--lilac), transparent); }
+  .divider-icon { color: var(--lilac); font-size: 1.4rem; }
+
+  .hero-quote {
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    font-style: italic;
+    font-weight: 300;
+    color: #7a2a48;
+    max-width: 540px;
+    line-height: 1.8;
+    animation: fadeUp 1s ease both 0.9s;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeUp 1s ease both 1.4s;
+  }
+  .scroll-hint span { font-size: 0.75rem; letter-spacing: 0.2em; color: var(--rose); text-transform: uppercase; }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--rose), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.6; }
+    50%       { transform: scaleY(1.3); opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== FUN BADGE ===== */
+  .fun-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #ffe0ec, #ffd0e8);
+    border: 1.5px solid var(--petal);
+    border-radius: 100px;
+    padding: 10px 24px;
+    margin-top: 20px;
+    font-size: 0.95rem;
+    color: var(--rose);
+    letter-spacing: 0.05em;
+    animation: fadeUp 1s ease both 1.1s;
+    box-shadow: 0 4px 20px rgba(212,96,122,0.12);
+  }
+
+  /* ===== MESSAGE SECTION ===== */
+  .message-section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--rose);
+    border: 1px solid var(--petal);
+    padding: 6px 20px;
+    border-radius: 100px;
+    margin-bottom: 36px;
+  }
+
+  .message-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    color: var(--deep);
+    margin-bottom: 36px;
+    line-height: 1.3;
+  }
+
+  .message-body {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 2.2;
+    color: #5a1a30;
+    font-weight: 300;
+    position: relative;
+    padding: 48px 56px;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 80px rgba(212,96,122,0.1), 0 2px 8px rgba(212,96,122,0.06);
+    border: 1px solid rgba(212,96,122,0.1);
+  }
+
+  .message-body::before, .message-body::after {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: var(--blush);
+    line-height: 0;
+    position: absolute;
+  }
+  .message-body::before { top: 64px; left: 28px; }
+  .message-body::after  { content: '"'; bottom: 30px; right: 28px; }
+
+  /* ===== CARDS SECTION ===== */
+  .cards-section {
+    position: relative;
+    z-index: 1;
+    padding: 60px 20px 100px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .cards-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 400;
+    text-align: center;
+    color: var(--deep);
+    margin-bottom: 60px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 20px;
+    padding: 44px 32px;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(212,96,122,0.08);
+    border: 1px solid rgba(212,96,122,0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rose), var(--lilac));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .card:hover { transform: translateY(-10px); box-shadow: 0 24px 60px rgba(212,96,122,0.18); }
+  .card:hover::before { transform: scaleX(1); }
+
+  .card-icon { font-size: 3rem; margin-bottom: 18px; display: block; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--deep); margin-bottom: 12px; }
+  .card-text { font-size: 1rem; color: #7a3050; line-height: 1.8; font-weight: 300; }
+
+  /* ===== POEM SECTION ===== */
+  .poem-section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #2a1220 0%, #4a1030 100%);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .poem-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(212,96,122,0.2) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(232,138,170,0.15) 0%, transparent 50%);
+  }
+
+  .poem-inner { position: relative; max-width: 680px; margin: 0 auto; }
+
+  .poem-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--petal);
+    margin-bottom: 48px;
+    font-style: italic;
+  }
+
+  .poem-lines { display: flex; flex-direction: column; gap: 6px; }
+
+  .poem-line {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--blush);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 2;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .poem-line.visible { opacity: 1; transform: translateY(0); }
+  .poem-line.highlight { color: var(--petal); font-style: normal; font-weight: 400; }
+  .poem-line.signed { color: #e0a0b8; font-size: 1rem; letter-spacing: 0.15em; margin-top: 10px; }
+
+  /* ===== FRAME SECTION ===== */
+  .frame-section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 20px;
+    text-align: center;
+  }
+
+  .frame-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 3rem); color: var(--deep); margin-bottom: 20px; }
+  .frame-sub { font-size: 1.05rem; color: #9a3060; margin-bottom: 52px; font-style: italic; }
+
+  .frame-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+
+  .photo-frame {
+    width: 250px; height: 300px;
+    perspective: 1000px;
+  }
+
+  .photo-frame-inner {
+    width: 100%; height: 100%;
+    position: relative;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+  }
+
+  .photo-frame:hover .photo-frame-inner { transform: rotateY(180deg); }
+  .photo-frame-inner.flip { transform: rotateY(180deg); }
+
+  .photo-front, .photo-back {
+    position: absolute;
+    width: 100%; height: 100%;
+    border-radius: 20px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .photo-front {
+    background: linear-gradient(135deg, #ffe0ec 0%, #ffc8d8 100%);
+    border: 12px solid white;
+    box-shadow: 0 20px 60px rgba(42,18,32,0.2);
+    gap: 12px;
+  }
+
+  .photo-back { transform: rotateY(180deg); }
+  .photo-back img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+
+  .photo-placeholder-icon { font-size: 3.5rem; opacity: 0.5; }
+  .photo-placeholder-text { font-size: 0.85rem; color: var(--rose); font-style: italic; opacity: 0.7; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px 60px;
+    text-align: center;
+    background: var(--cream);
+  }
+
+  .heart-beat {
+    font-size: 4rem;
+    display: inline-block;
+    animation: heartbeat 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(212,96,122,0.5));
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15%       { transform: scale(1.25); }
+    30%       { transform: scale(1); }
+    45%       { transform: scale(1.15); }
+  }
+
+  .footer-text { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 3vw, 2.2rem); color: var(--deep); margin: 24px 0 10px; font-style: italic; }
+  .footer-sub { font-size: 1rem; color: var(--rose); letter-spacing: 0.2em; text-transform: uppercase; }
+
+  .gold-strip {
+    width: 120px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--lilac), transparent);
+    margin: 32px auto;
+  }
+
+  .sparkle {
+    position: fixed; pointer-events: none; z-index: 9998;
+    font-size: 1.2rem;
+    animation: sparkleAnim 0.9s ease forwards;
+  }
+  @keyframes sparkleAnim {
+    0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+    60%  { opacity: 1; transform: translate(-50%, -80%) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%, -120%) scale(0.8); }
+  }
+
+  @media (max-width: 600px) {
+    .message-body { padding: 40px 28px; }
+    .message-body::before, .message-body::after { font-size: 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="petal-canvas" id="petalCanvas"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="crown">🌸💕🌸</div>
+  <p class="subtitle-small">ən etibarlı qız dostum</p>
+  <h1 class="hero-title">Bacım <em>Fatma</em></h1>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-icon">✦</span>
+    <div class="divider-line right"></div>
+  </div>
+
+  <p class="hero-quote">
+    Dostluq bir çiçəkdir — sənin kimiləri isə ömürdə bir dəfə açar.🌺
+  </p>
+
+  <div class="fun-badge">
+    🎀 Ən sevdiyim sinif yoldaşım — bacı qədər əzizim!
+  </div>
+
+  <div class="scroll-hint">
+    <span>Aşağı bax</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ===== MESSAGE ===== -->
+<section class="message-section">
+  <span class="section-tag">💌 Ürəkdən gələn sözlər</span>
+  <h2 class="message-title">Sən sadəcə sinif yoldaşım deyilsən… 🌸</h2>
+  <div class="message-body">
+    Fatma, sən mənim üçün həm ən yaxşı dostum, həm də bacım qədər əzizisən.
+    Sənin hər zaman dəyərli məsləhətlərin, mehriban qəlbin — bunlar mənim hər çətin anımda
+    yanımda olan şeylərdir. <strong>Yaxşı ki varsan! 💕</strong>
+  </div>
+</section>
+
+<!-- ===== CARDS ===== -->
+<section class="cards-section">
+  <h2 class="cards-title">Fatma, sən mənim üçün…</h2>
+  <div class="cards-grid">
+
+    <div class="card">
+      <span class="card-icon">💖</span>
+      <h3 class="card-title">Doğmam kimisən</h3>
+      <p class="card-text">Qan bağımız olmasa da, ürəyimdə sənə ayırdığım yer doğma bacı kimidir. Səninlə hər şey daha mənalıdır.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">👭</span>
+      <h3 class="card-title">Bacım kimisən</h3>
+      <p class="card-text">Səni sadəcə dost kimi yox, öz bacım kimi görürəm. Aramızdakı bağ sözlə izah olunmayacaq qədər güclüdür.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">🤝</span>
+      <h3 class="card-title">Dəstəyimsən</h3>
+      <p class="card-text">Hər çətin anımda sən yanımda oldun. Bu dostluğu heç vaxt unutmayacağam.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">💌</span>
+      <h3 class="card-title">Sirrimi bilənsən</h3>
+      <p class="card-text">Hər şeyi sənə danışa bilirəm. Çünki sən həqiqi bir bacı kimi dinləyirsən.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">💫</span>
+      <h3 class="card-title">Ən yaxın sirdaşım</h3>
+      <p class="card-text">Sən mənim hər sirrimi bölüşdüyüm, hər hissimi anlayan insansan. Bu bağ bizim üçün çox özəldir.</p>
+    </div>
+
+    <div class="card">
+      <span class="card-icon">🎀</span>
+      <h3 class="card-title">Hədiyyəsən</h3>
+      <p class="card-text">Həyatda belə bir dost tapmaq böyük şansdır. Sənin dostluğun ən gözəl hədiyyədir.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== POEM ===== -->
+<section class="poem-section">
+  <div class="poem-inner">
+    <h2 class="poem-title">🌸 Bacım Fatma üçün bir şeir 🌸</h2>
+    <div class="poem-lines" id="poemLines">
+      <p class="poem-line">Sinif yoldaşım deməzdim, daha çoxdur mənə,</p>
+      <p class="poem-line">Qəhqəhəmiz uyur eyni ritmdə, eyni ahəngə,</p>
+      <p class="poem-line">Bir baxışda başa düşürük hər ikimiz nəyisə,</p>
+      <p class="poem-line">Bu dostluq adı verilmiş bacılığa bəncər.</p>
+      <p class="poem-line" style="margin-top:20px">Gülüşün işıq kimi yayılır hər yana,</p>
+      <p class="poem-line">Mehriban qəlbin çatır uzaqlara, yakına,</p>
+      <p class="poem-line">Sən olmasan bu sinif boş görünər mənə,</p>
+      <p class="poem-line highlight">Yaxşı ki varsan, bacım Fatma, həyatımda! 💕</p>
+      <p class="poem-line signed">— SƏİD —</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PHOTO FRAMES ===== -->
+<section class="frame-section">
+  <h2 class="frame-title">Birgə anlarımız 📸</h2>
+  <p class="frame-sub">Üstünə bas — şəkil görünəcək! 💕</p>
+
+  <div class="frame-container">
+    <div class="photo-frame">
+      <div class="photo-frame-inner">
+        <div class="photo-front">
+          <span class="photo-placeholder-icon">🌸</span>
+          <span class="photo-placeholder-text">Şəkil 1</span>
+        </div>
+        <div class="photo-back">
+          <img src="images/fatma1.jpg" alt="şəkil 1">
+        </div>
+      </div>
+    </div>
+
+    <div class="photo-frame">
+      <div class="photo-frame-inner">
+        <div class="photo-front">
+          <span class="photo-placeholder-icon">💕</span>
+          <span class="photo-placeholder-text">Şəkil 2</span>
+        </div>
+        <div class="photo-back">
+          <img src="images/fatma2.jpg" alt="şəkil 2">
+        </div>
+      </div>
+    </div>
+
+    <div class="photo-frame">
+      <div class="photo-frame-inner">
+        <div class="photo-front">
+          <span class="photo-placeholder-icon">🎀</span>
+          <span class="photo-placeholder-text">Şəkil 3</span>
+        </div>
+        <div class="photo-back">
+          <img src="images/fatma3.jpg" alt="şəkil 3">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="gold-strip"></div>
+  <span class="heart-beat">💕</span>
+  <p class="footer-text">Yaxşı ki varsan Gözəlim — daima dəyərlimsən! 🌸</p>
+  <p class="footer-sub">Ən yaxşı dost ·🌹· ən əziz bacı</p>
+  <div class="gold-strip"></div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top  = e.clientY + 'px';
+  });
+
+  // Sparkle on click
+  const sparkles = ['💕','🌸','🎀','🌺','💖','🦋'];
+  document.addEventListener('click', e => {
+    const el = document.createElement('div');
+    el.className = 'sparkle';
+    el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+    el.style.left = e.clientX + 'px';
+    el.style.top  = e.clientY + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 900);
+  });
+
+  // Floating petals
+  const canvas = document.getElementById('petalCanvas');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (8 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    p.style.width  = (12 + Math.random() * 14) + 'px';
+    p.style.height = (14 + Math.random() * 16) + 'px';
+    p.style.opacity = 0.4 + Math.random() * 0.4;
+    const hue = 320 + Math.random() * 40;
+    p.style.background = `radial-gradient(ellipse at 40% 40%, hsl(${hue},90%,88%), hsl(${hue},70%,72%))`;
+    canvas.appendChild(p);
+  }
+
+  // Poem line reveal on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const els = entry.target.querySelectorAll('.poem-line');
+        els.forEach((el, i) => {
+          setTimeout(() => el.classList.add('visible'), i * 200);
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  const poemContainer = document.getElementById('poemLines');
+  if (poemContainer) observer.observe(poemContainer);
+
+  // Flip frames on mobile tap
+  document.querySelectorAll('.photo-frame').forEach(frame => {
+    frame.addEventListener('click', () => {
+      frame.querySelector('.photo-frame-inner').classList.toggle('flip');
+    });
+  });
+</script>
+</body>
+</html>
